@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Aturan
+.env
+db.sqlite3
+media/
+staticfiles/
+node_modules/
+dist/
+.next/

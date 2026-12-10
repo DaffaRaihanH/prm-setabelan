@@ -1,0 +1,27 @@
+from django.utils import timezone
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import Profil, Berita, Agenda, Tautan, Statistik
+from .serializers import (
+    ProfilSerializer,
+    StatistikSerializer,
+    BeritaRingkasSerializer,
+    TautanSerializer,
+    AgendaSerializer
+)
+
+class Beranda(APIView):
+    def get(self, request):
+        ctx = {"request": request}
+        profil = Profil.objects.first()
+        berita = Berita.objects.filter(dipublikasikan=True)[:3]
+        agenda = Agenda.objects.filter(tanggal_mulai__gte=timezone.now())[:3]
+
+        return Response({
+            "profil": ProfilSerializer(profil, context=ctx).data if profil else None,
+            "statistik": StatistikSerializer(Statistik.objects.all(), many=True).data,
+            "berita": BeritaRingkasSerializer(berita, many=True, context=ctx).data,
+            "agenda": AgendaSerializer(agenda, many=True).data,
+            "tautan": TautanSerializer(Tautan.objects.all(), many=True).data,
+        })

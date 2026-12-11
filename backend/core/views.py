@@ -25,3 +25,10 @@ class Beranda(APIView):
             "agenda": AgendaSerializer(agenda, many=True).data,
             "tautan": TautanSerializer(Tautan.objects.all(), many=True).data,
         })
+
+class ProfilPRM(APIView):
+    def get(self, request):
+        profil = Profil.objects.first()
+        if profil is None:
+            return Response(None)
+        return Response(ProfilSerializer(profil, context={"request": request}).data)

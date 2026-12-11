@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Profil, Berita, Agenda, Tautan, Statistik
+from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik
 
 class ProfilSerializer(serializers.ModelSerializer):
     class Meta:
@@ -29,3 +29,8 @@ class AgendaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Agenda
         fields = ["id", "judul", "deskripsi", "tanggal_mulai", "lokasi"]
+
+class PengurusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pengurus
+        fields = ["id", "nama", "jabatan", "foto", "urutan"]

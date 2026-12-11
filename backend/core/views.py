@@ -1,17 +1,19 @@
 from django.utils import timezone
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.generics import ListAPIView
 
-from .models import Profil, Berita, Agenda, Tautan, Statistik
+from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik
 from .serializers import (
     ProfilSerializer,
     StatistikSerializer,
     BeritaRingkasSerializer,
     TautanSerializer,
-    AgendaSerializer
+    AgendaSerializer,
+    PengurusSerializer,
 )
 
-class Beranda(APIView):
+class BerandaPRM(APIView):
     def get(self, request):
         ctx = {"request": request}
         profil = Profil.objects.first()
@@ -32,3 +34,8 @@ class ProfilPRM(APIView):
         if profil is None:
             return Response(None)
         return Response(ProfilSerializer(profil, context={"request": request}).data)
+
+class PengurusPRM(ListAPIView):
+    queryset = Pengurus.objects.all()
+    serializer_class = PengurusSerializer
+    pagination_class = None

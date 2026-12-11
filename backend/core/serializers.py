@@ -34,3 +34,8 @@ class PengurusSerializer(serializers.ModelSerializer):
     class Meta:
         model = Pengurus
         fields = ["id", "nama", "jabatan", "foto", "urutan"]
+
+class BeritaDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Berita
+        fields = ["id", "judul", "slug", "ringkasan", "isi", "gambar", "tanggal_terbit"]

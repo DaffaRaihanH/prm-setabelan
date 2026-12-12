@@ -1,10 +1,11 @@
 from django.utils import timezone
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework.generics import ListAPIView, RetrieveAPIView
+from rest_framework.generics import ListAPIView, RetrieveAPIView, CreateAPIView
 from rest_framework.filters import SearchFilter
+from rest_framework.throttling import ScopedRateThrottle
 
-from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik
+from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik, Pesan
 from .serializers import (
     ProfilSerializer,
     StatistikSerializer,
@@ -13,6 +14,7 @@ from .serializers import (
     AgendaSerializer,
     PengurusSerializer,
     BeritaDetailSerializer,
+    PesanSerializer,
 )
 
 class BerandaPRM(APIView):
@@ -52,3 +54,20 @@ class BeritaDetailViewPRM(RetrieveAPIView):    # Satu berita berdasarkan slug
     queryset = Berita.objects.filter(dipublikasikan=True)
     serializer_class = BeritaDetailSerializer
     lookup_field = "slug"
+
+class AgendaViewPRM(ListAPIView):
+    serializer_class = AgendaSerializer
+
+    def get_queryset(self):
+        qs = Agenda.objects.all()
+        waktu = self.request.query_params.get("waktu")
+        if waktu == "mendatang":
+            qs = qs.filter(tanggal_mulai__gte=timezone.now())
+        elif waktu == "berlalu":
+            qs = qs.filter(tanggal_mulai__it=timezone.now()).order_by("-tanggal_mulai")
+        return qs
+
+class BuatPesanPRM(CreateAPIView):
+    serializer_class = PesanSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "kontak"

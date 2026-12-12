@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik
+from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik, Pesan
 
 class ProfilSerializer(serializers.ModelSerializer):
     class Meta:
@@ -39,3 +39,13 @@ class BeritaDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Berita
         fields = ["id", "judul", "slug", "ringkasan", "isi", "gambar", "tanggal_terbit"]
+
+class PesanSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pesan
+        fields = ["nama", "email", "isi"]
+
+    def validate_isi(self, value):
+        if len(value) < 10:
+            raise serializers.ValidationError("Pesan harus berisi minimal 10 karakter.")
+        return value

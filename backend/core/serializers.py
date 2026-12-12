@@ -49,3 +49,17 @@ class PesanSerializer(serializers.ModelSerializer):
         if len(value) < 10:
             raise serializers.ValidationError("Pesan harus berisi minimal 10 karakter.")
         return value
+
+class KelolaBeritaPRMSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Berita
+        fields = [
+            "id", 'judul', "slug", "ringkasan", "isi", "gambar", "dipublikasikan", "tanggal_terbit",
+        ]
+        read_only_fields = ["slug"]
+
+class KelolaPesanPRMSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pesan
+        fields = ["id", "nama", "email", "isi", "dibuat", "dibaca"]
+        read_only_fields = ["nama", "email", "isi","dibuat"]

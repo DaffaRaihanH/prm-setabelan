@@ -4,6 +4,8 @@ from rest_framework.views import APIView
 from rest_framework.generics import ListAPIView, RetrieveAPIView, CreateAPIView
 from rest_framework.filters import SearchFilter
 from rest_framework.throttling import ScopedRateThrottle
+from rest_framework import mixins, viewsets
+from rest_framework.permissions import IsAdminUser
 
 from .models import Profil, Pengurus, Berita, Agenda, Tautan, Statistik, Pesan
 from .serializers import (
@@ -15,6 +17,8 @@ from .serializers import (
     PengurusSerializer,
     BeritaDetailSerializer,
     PesanSerializer,
+    KelolaBeritaPRMSerializer,
+    KelolaPesanPRMSerializer,
 )
 
 class BerandaPRM(APIView):
@@ -71,3 +75,22 @@ class BuatPesanPRM(CreateAPIView):
     serializer_class = PesanSerializer
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "kontak"
+
+class KelolaBeritaPRM(viewsets.ModelViewSet):
+    queryset = Berita.objects.all()
+    serializer_class = KelolaBeritaPRMSerializer
+    permission_classes = [IsAdminUser]
+    filter_backends = [SearchFilter]
+    search_fields = ["judul", "ringkasan"]
+
+class KelolaPesanPRM(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
+
+    queryset = Pesan.objects.all()
+    serializer_class = KelolaPesanPRMSerializer
+    permission_classes = [IsAdminUser]

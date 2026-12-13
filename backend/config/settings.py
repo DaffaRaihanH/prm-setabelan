@@ -157,3 +157,10 @@ SIMPE_JWT = {
     "ACCES_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "API Website PRM Setabelan",
+    "DESCRIPTION": "REST API untuk Website PRM Setabelan untuk tugas kuliah, bukan website resmi",
+    "VERSION": "1.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+}

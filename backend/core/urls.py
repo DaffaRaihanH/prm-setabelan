@@ -17,5 +17,5 @@ urlpatterns = [
     path("agenda/", AgendaViewPRM.as_view(), name="agenda"),
     path("pesan/", BuatPesanPRM.as_view(), name="pesan"),
     path("auth/token/", TokenObtainPairView.as_view(), name="token"),
-    path("auth/token/refresh", TokenRefreshView.as_view(), name="token-refresh"),
+    path("auth/token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
 ] + router.urls

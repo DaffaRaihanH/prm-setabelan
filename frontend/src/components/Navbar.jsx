@@ -16,7 +16,8 @@ export default function NavBar(){
     const pillRef = useRef(null);
     const {pathname} = useLocation();
 
-    const moveTo = (e1) => {
+    // instan = true: pil langsung pindah tanpa animasi (dipakai saat menu baru dibuka)
+    const moveTo = (e1, instan = false) => {
         const wrap = wrapRef.current;
         const pill = pillRef.current;
         if (!wrap || !pill) return;
@@ -26,22 +27,36 @@ export default function NavBar(){
         }
         const w = wrap.getBoundingClientRect();
         const r = e1.getBoundingClientRect();
+        if (r.width === 0) return; // menu sedang tersembunyi, belum bisa diukur
+
+        if (instan) pill.style.transition = "none";
         pill.style.width = `${r.width}px`;
         pill.style.height = `${r.height}px`;
-        pill.style.transform = `translate(${r.left - w.left}px, ${r.top - w.top}px)`;
+        pill.style.transform = `translate(${r.left - w.left - wrap.clientLeft}px, ${r.top - w.top - wrap.clientTop}px)`;
         pill.style.opacity = 1;
+        if (instan) {
+            pill.getBoundingClientRect(); // paksa browser menerapkan posisi baru
+            pill.style.transition = "";
+        }
     };
 
-    const toActive = () => moveTo(wrapRef.current?.querySelector("a.active"));
+    const toActive = (instan = false) =>
+        moveTo(wrapRef.current?.querySelector("a.active"), instan);
 
     useLayoutEffect(() => {
         toActive();
         setOpen(false);
     }, [pathname]);
 
+    // saat menu HP dibuka, hitung posisi pil setelah menu terlihat
+    useLayoutEffect(() => {
+        if (open) toActive(true);
+    }, [open]);
+
     useEffect(() => {
-        window.addEventListener("resize", toActive);
-        return () => window.removeEventListener("resize", toActive);
+        const onResize = () => toActive(true);
+        window.addEventListener("resize", onResize);
+        return () => window.removeEventListener("resize", onResize);
     }, []);
 
     return (
@@ -65,7 +80,7 @@ export default function NavBar(){
                     <div
                         className={`nav-links ${open ? "open" : ""}`}
                         ref={wrapRef}
-                        onMouseLeave={toActive}
+                        onMouseLeave={() => toActive()}
                     >
                         <span className="pill" ref={pillRef} aria-hidden="true" />
                         <ul>
@@ -76,7 +91,7 @@ export default function NavBar(){
                                         end={m.end}
                                         onMouseEnter={(e) => moveTo(e.currentTarget)}
                                         onFocus={(e) => moveTo(e.currentTarget)}
-                                        onBlur={toActive}
+                                        onBlur={() => toActive()}
                                     >
                                         {m.label}
                                     </NavLink>

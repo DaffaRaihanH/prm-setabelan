@@ -156,10 +156,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 10,
-    "DEFAULT_AUTENTHICATION_CLASSES": [
-        "rest_framework_simplejwt.authenthication.JWTAuthentication",
-        "rest_framework.authentication.SessionAuthentication",
+    "PAGE_SIZE": 6,
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
     "DEFAULT_THROTTLE_RATES": {
         "kontak": "5/hour",

@@ -53,15 +53,15 @@ export default function Beranda(){
         </section>
 
         <section className="stats" aria-label="Statistik">
-            {statistik.length === 0 ? (
-                <GlassCard className="empty-note wide">{KOSONG}</GlassCard>
-            ) : (
-                statistik.map((s) => (
-                    <GlassCard className="stat" key={s.label}>
-                        <strong>{s.angka}</strong>
-                        <span>{s.label}</span>
-                    </GlassCard>
-                ))
+            {statistik.length > 0 && (
+                <section className="stats" aria-label="Statistik">
+                    {statistik.map((s) => (
+                        <GlassCard className="stat" key={s.label}>
+                            <strong>{s.angka}</strong>
+                            <span>{s.label}</span>
+                        </GlassCard>
+                    ))}
+                </section>
             )}
         </section>
 

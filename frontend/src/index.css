@@ -137,7 +137,7 @@ img {max-width: 100%; display: block;}
 
 /* --Statistik, berita, agenda-- */
 .stats {
-  position: relative; z-index: 2; margin-top: -40px; padding-inline: clamp(8px, 2vw, 24px);
+  position: relative; z-index: 2; margin-top: 24px; padding-inline: clamp(8px, 2vw, 24px);
   display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
 }
 .stat { padding: 22px; text-align: center; }

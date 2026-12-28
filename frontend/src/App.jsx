@@ -1,9 +1,16 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Beranda from "./pages/Beranda";
-import Placeholder from "./pages/Placeholder";
+import Profil from "./pages/Profil";
+import Layanan from "./pages/Layanan";
+import LayananDetail from "./pages/LayananDetail";
+import Berita from "./pages/Berita";
+import BeritaDetail from "./pages/BeritaDetail";
+import Agenda from "./pages/Agenda";
+import Kontak from "./pages/Kontak";
 import NotFound from "./pages/NotFound";
+import "./pages.css";
 
 export default function App() {
   return (
@@ -15,12 +22,14 @@ export default function App() {
       <main className="container page">
         <Routes>
           <Route path="/" element={<Beranda />} />
-          <Route path="/profil" element={<Placeholder judul="Profil" />} />
-          <Route path="/pengurus" element={<Placeholder judul="Pengurus" />} />
-          <Route path="/berita" element={<Placeholder judul="Berita" />} />
-          <Route path="/berita/:slug" element={<Placeholder judul="Detail Berita" />} />
-          <Route path="/agenda" element={<Placeholder judul="Agenda" />} />
-          <Route path="/kontak" element={<Placeholder judul="Kontak" />} />
+          <Route path="/profil" element={<Profil />} />
+          <Route path="/pengurus" element={<Navigate to="/profil" replace />} />
+          <Route path="/layanan" element={<Layanan />} />
+          <Route path="/layanan/:slug" element={<LayananDetail />} />
+          <Route path="/berita" element={<Berita />} />
+          <Route path="/berita/:slug" element={<BeritaDetail />} />
+          <Route path="/agenda" element={<Agenda />} />
+          <Route path="/kontak" element={<Kontak />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

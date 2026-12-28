@@ -52,18 +52,16 @@ export default function Beranda(){
             </div>
         </section>
 
-        <section className="stats" aria-label="Statistik">
-            {statistik.length > 0 && (
-                <section className="stats" aria-label="Statistik">
-                    {statistik.map((s) => (
-                        <GlassCard className="stat" key={s.label}>
-                            <strong>{s.angka}</strong>
-                            <span>{s.label}</span>
-                        </GlassCard>
-                    ))}
-                </section>
-            )}
-        </section>
+        {statistik.length > 0 && (
+            <section className="stats" aria-label="Statistik">
+                {statistik.map((s) => (
+                    <GlassCard className="stat" key={s.label}>
+                        <strong>{s.angka}</strong>
+                        <span>{s.label}</span>
+                    </GlassCard>
+                ))}
+            </section>
+        )}
 
         <section>
             <div className="section-head">

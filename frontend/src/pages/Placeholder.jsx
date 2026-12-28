@@ -3,7 +3,7 @@ import GlassCard from "../components/GlassCard";
 
 export default function Placeholder({judul}){
     useEffect(() => {
-        document.title = '${judul} · PRM Setabelan';
+        document.title = `${judul} · PRM Setabelan`;
     }, [judul]);
 
     return (

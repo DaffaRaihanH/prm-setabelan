@@ -20,7 +20,7 @@ PESAN_VALID = {
 class EndpointPublikTests(APITestCase):
     def test_semua_endpoint_publik_200(self):
         for url in [
-            "/api/beranda/", "/api/profil/", "/api/pengurus/", "/api/layanan/",
+            "/api/beranda/", "/api/profil/", "/api/pengurus/", "/api/amal-usaha/",
             "/api/berita/", "/api/agenda/", "/api/tautan/",
         ]:
             with self.subTest(url=url):
@@ -56,8 +56,8 @@ class EndpointPublikTests(APITestCase):
 
     def test_detail_layanan_dan_slug_tidak_ada(self):
         lay = Layanan.objects.create(nama="Pengajian Rutin")
-        self.assertEqual(self.client.get(f"/api/layanan/{lay.slug}/").status_code, 200)
-        self.assertEqual(self.client.get("/api/layanan/tidak-ada/").status_code, 404)
+        self.assertEqual(self.client.get(f"/api/amal-usaha/{lay.slug}/").status_code, 200)
+        self.assertEqual(self.client.get("/api/amal-usaha/tidak-ada/").status_code, 404)
 
     def test_filter_waktu_agenda(self):
         Agenda.objects.create(judul="Depan", tanggal_mulai=timezone.now() + timedelta(days=3))

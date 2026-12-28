@@ -32,7 +32,7 @@ export default function Profil() {
     ["Alamat", p.alamat],
     ["Telepon", p.telepon],
     ["Email", p.email],
-    ["Jam layanan", p.jam_layanan],
+    ["Jam Operasional", p.jam_layanan],
   ].filter(([, nilai]) => nilai && nilai.trim());
 
   return (

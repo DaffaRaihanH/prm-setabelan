@@ -6,18 +6,18 @@ import useJudul from "../useJudul";
 
 export default function LayananDetail() {
   const { slug } = useParams();
-  const { data, error, loading, reload } = useFetch(`/api/layanan/${encodeURIComponent(slug)}/`);
-  useJudul(data?.nama ?? "Layanan");
+  const { data, error, loading, reload } = useFetch(`/api/amal-usaha/${encodeURIComponent(slug)}/`);
+  useJudul(data?.nama ?? "Amal Usaha");
 
   if (loading) return <Memuat />;
   if (error?.status === 404) {
-    return <TidakDitemukan pesan="Layanan yang kamu cari tidak ditemukan." ke="/layanan" label="Lihat semua layanan" />;
+    return <TidakDitemukan pesan="Amal Usaha yang kamu cari tidak ditemukan." ke="/amal-usaha" label="Lihat semua Amal Usaha" />;
   }
   if (error) return <Galat error={error} onRetry={reload} />;
 
   return (
     <>
-      <Link className="kembali" to="/layanan">← Semua layanan</Link>
+      <Link className="kembali" to="/amal-usaha">← Semua Amal Usaha</Link>
       <GlassCard className="detail">
         {data.gambar && <img src={data.gambar} alt={data.nama} />}
         <div className="detail-body prose">

@@ -51,7 +51,7 @@ export default function Kontak() {
     ["Alamat", profil?.alamat],
     ["Telepon", profil?.telepon],
     ["Email", profil?.email],
-    ["Jam layanan", profil?.jam_layanan],
+    ["Jam Operasional", profil?.jam_layanan],
   ].filter(([, nilai]) => nilai && nilai.trim());
 
   return (

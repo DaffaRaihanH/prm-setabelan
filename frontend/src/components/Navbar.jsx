@@ -4,7 +4,7 @@ import {Link, NavLink, useLocation} from "react-router-dom";
 const MENU = [
     {to: "/", label: "Beranda", end: true},
     {to: "/profil", label: "Profil"},
-    {to: "/layanan", label: "Layanan"},
+    {to: "/amal-usaha", label: "Amal Usaha"},
     {to: "/berita", label: "Berita"},
     {to: "/agenda", label: "Agenda"},
     {to: "/kontak", label: "Kontak"},

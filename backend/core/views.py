@@ -32,7 +32,7 @@ class BerandaView(APIView):
         return Response({
             "profil": ProfilSerializer(profil, context=ctx).data if profil else None,
             "statistik": profil.angka_penting() if profil else [],
-            "layanan": LayananRingkasSerializer(Layanan.objects.all()[:3], many=True, context=ctx).data,
+            "amal_usaha": LayananRingkasSerializer(Layanan.objects.all()[:3], many=True, context=ctx).data,
             "berita": BeritaRingkasSerializer(Berita.objects.terbit()[:3], many=True, context=ctx).data,
             "agenda": AgendaSerializer(
                 Agenda.objects.filter(tanggal_mulai__gte=timezone.now())[:3], many=True

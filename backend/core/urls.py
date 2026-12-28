@@ -17,7 +17,7 @@ from .views import (
 
 router = SimpleRouter()
 router.register("pengurus", PengurusViewSet, basename="pengurus")
-router.register("layanan", LayananViewSet, basename="layanan")
+router.register("amal-usaha", LayananViewSet, basename="amal-usaha")
 router.register("berita", BeritaViewSet, basename="berita")
 router.register("agenda", AgendaViewSet, basename="agenda")
 router.register("tautan", TautanViewSet, basename="tautan")

@@ -97,7 +97,7 @@ class Layanan(models.Model):
 
     class Meta:
         ordering = ["urutan", "nama"]
-        verbose_name_plural = "Layanan"
+        verbose_name_plural = "Amal Usaha"
 
     def save(self, *args, **kwargs):
         if not self.slug:

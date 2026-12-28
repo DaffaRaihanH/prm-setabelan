@@ -24,8 +24,8 @@ export default function App() {
           <Route path="/" element={<Beranda />} />
           <Route path="/profil" element={<Profil />} />
           <Route path="/pengurus" element={<Navigate to="/profil" replace />} />
-          <Route path="/layanan" element={<Layanan />} />
-          <Route path="/layanan/:slug" element={<LayananDetail />} />
+          <Route path="/amal-usaha" element={<Layanan />} />
+          <Route path="/amal-usaha/:slug" element={<LayananDetail />} />
           <Route path="/berita" element={<Berita />} />
           <Route path="/berita/:slug" element={<BeritaDetail />} />
           <Route path="/agenda" element={<Agenda />} />

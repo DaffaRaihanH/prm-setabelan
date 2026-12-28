@@ -64,8 +64,11 @@ export default function NavBar(){
             <div className="container">
                 <nav className="nav" aria-label="Navigasi Utama">
                     <Link to="/" className="brand">
-                        <strong>PRM Setabelan</strong>
-                        <small>Pimpinan Ranting Muhammadiyah</small>
+                        <img className="brand-logo" src="/logo-muhammadiyah.svg" alt="Logo Muhammadiyah"></img> 
+                        <span className="brand-text">
+                            <strong>PRM Setabelan</strong>
+                            <small>Pimpinan Ranting Muhammadiyah</small>
+                        </span>
                     </Link>
 
                     <button

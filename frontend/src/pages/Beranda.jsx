@@ -20,7 +20,7 @@ export default function Beranda() {
     );
   }
 
-  const { profil, statistik, layanan, berita, agenda } = data;
+  const { profil, statistik, amal_usaha, berita, agenda } = data;
 
   return (
     <>

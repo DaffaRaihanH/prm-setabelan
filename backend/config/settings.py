@@ -193,7 +193,7 @@ SUPABASE_PROJECT_REF = os.environ.get("SUPABASE_PROJECT_REF", "")
 if SUPABASE_PROJECT_REF:
     _bucket = os.environ.get("SUPABASE_BUCKET", "media")
     STORAGES["default"] = {
-        "BACKEND": "storage.backends.s3.S3Storage",
+        "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             "bucket_name": _bucket,
             "endpoint_url": f"https://{SUPABASE_PROJECT_REF}.storage.supabase.co/storage/v1/s3",

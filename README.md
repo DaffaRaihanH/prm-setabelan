@@ -8,7 +8,8 @@ Website untuk **Pimpinan Ranting Muhammadiyah (PRM) Setabelan**, dibangun dengan
 
 | Nama | NIM | Peran |
 |---|---|---|
-| TODO: nama lengkap | TODO | TODO |
+| Daffa Raihan Harahap | L200240203 | BE,FE, CSS |
+| Nabil Isnan Sutarno | L200240192 | Cari data |
 
 ## 2. Objek yang dipilih
 

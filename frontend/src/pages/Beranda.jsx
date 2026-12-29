@@ -61,15 +61,15 @@ export default function Beranda() {
 
       <section>
         <div className="section-head">
-          <h2>Layanan dan kegiatan</h2>
-          <Link to="/layanan">Lihat Semua Layanan →</Link>
+          <h2>Amal Usaha</h2>
+          <Link to="/amal-usaha">Lihat Semua Amal Usaha →</Link>
         </div>
-        {layanan.length === 0 ? (
-          <GlassCard className="empty-note">Belum Ada Layanan</GlassCard>
+        {amal_usaha.length === 0 ? (
+          <GlassCard className="empty-note">Belum Ada Amal Usaha</GlassCard>
         ) : (
           <div className="news-grid">
-            {layanan.map((l) => (
-              <GlassCard as={Link} to={`/layanan/${l.slug}`} className="news-card" key={l.id}>
+            {amal_usaha.map((l) => (
+              <GlassCard as={Link} to={`/amal-usaha/${l.slug}`} className="news-card" key={l.id}>
                 <div className="thumb">{l.gambar && <img src={l.gambar} alt="" loading="lazy" />}</div>
                 <div className="news-body">
                   <h3>{l.nama}</h3>

@@ -20,7 +20,7 @@ export default function Beranda() {
     );
   }
 
-  const { profil, statistik, amal_usaha, berita, agenda } = data;
+  const { profil, statistik = [], amal_usaha: layanan = [], berita = [], agenda = [] } = data;
 
   return (
     <>
@@ -64,11 +64,11 @@ export default function Beranda() {
           <h2>Amal Usaha</h2>
           <Link to="/amal-usaha">Lihat Semua Amal Usaha →</Link>
         </div>
-        {amal_usaha.length === 0 ? (
+        {layanan.length === 0 ? (
           <GlassCard className="empty-note">Belum Ada Amal Usaha</GlassCard>
         ) : (
           <div className="news-grid">
-            {amal_usaha.map((l) => (
+            {layanan.map((l) => (
               <GlassCard as={Link} to={`/amal-usaha/${l.slug}`} className="news-card" key={l.id}>
                 <div className="thumb">{l.gambar && <img src={l.gambar} alt="" loading="lazy" />}</div>
                 <div className="news-body">

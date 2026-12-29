@@ -31,8 +31,11 @@ export default function Footer() {
                         Website ini dibuat untuk memenuhi tugas Mata Kuliah Pemrograman Web Berbasis Framework
                         (TIF1336), <strong>bukan website resmi</strong> Pimpinan Ranting Muhammadiyah Setabelan.
                     </p>
-                    {/* Kalau nanti memakai logo Muhammadiyah dari Wikimedia Commons,
-              tambahkan baris atribusinya di sini (lisensi CC BY-SA 4.0). */}
+                    <p style= {{ fontSize: "0.8rem", opacity: 0.8}}>
+                        Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via{" "}
+                        <a href="https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg">Wikimedia Commons</a>, lisensi{" "}
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                    </p>
                 </div>
             </div>
         </footer>
